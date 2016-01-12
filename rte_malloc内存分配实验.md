@@ -56,4 +56,85 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
         分配5个2G内存p0 p1 p2 p3 p4 ，在释放p0在分配2G内存,分配成功
     从b和c来看，dpdk没有对碎片进行整理。一旦被打成5个2G的内存块，则不能在分配出3G整块内存。
  
+`
+
+#if    1   
+
+    size_t t2 = (size_t)1024*1024*512*4;
+
+    size_t t3 = (size_t)1024*1024*512*6;
+    size_t t4 = (size_t)1024*1024*1024*4;
+ /* 
+    void *p52 = rte_malloc_socket("BIG", t3 , 64, 0);   
+    if(!p52)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+   */ 
+    
+    void *p0 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p0)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+
+    void *p1 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p1)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+
    
+    void *p2 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p2)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+    
+    void *p3 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p3)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+
+    void *p4 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p4)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+    rte_free(p0);
+#if 0
+    rte_free(p1);
+    rte_free(p2);
+    rte_free(p3);
+   
+    rte_free(p4);
+#endif
+    void *p5 = rte_malloc_socket("BIG", t2 , 64, 0);   
+    if(!p5)
+    {
+        printf("2G -- error:%d\n",__LINE__);
+        return -1;
+    }
+    void *p10 = rte_malloc_socket("BIG", t4 , 64, 01);   
+
+    if(!p10)
+    {
+        printf("4G-1 -- error:%d\n",__LINE__);
+         return -1; 
+    }
+    void *p11 = rte_malloc_socket("BIG", t3 , 64, 0);   
+    if(!p11)
+    {
+        printf("4G-0 -- error:%d\n",__LINE__); 
+        return -1; 
+    }
+#endif
+
+`
