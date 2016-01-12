@@ -7,14 +7,15 @@
 	rte_eal_init之后，添加代码
 size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G 
 `
-	void *p0 = rte_malloc_socket("BIG", t2 , 64, 0); 
-	if(!p0)
+	
+        void *p0 = rte_malloc_socket("BIG", t2 , 64, 0); 
+        if(!p0)
 	{ 
 		printf("3G -- error:%d\n",__LINE__);      
 		return -1;                                
-	}  
+	} 
+ 
 `
-	
 	
  >每页2MB，每个cpu分配5192页即每个cpu分配10G 共7个8G内存条 2个4G内存
 |memsize(GB)|result|
