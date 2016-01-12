@@ -18,6 +18,7 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
 `
 	
  >每页2MB，每个cpu分配5192页即每个cpu分配10G 共7个8G内存条 2个4G内存
+
 |memsize(GB)|result|
 |-----------|-------:|
 |3.5|yes|
@@ -26,15 +27,19 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
 
 
  >每页2MB，每个cpu分配2596页即每个cpu分配5G 共7个8G内存条 2个4G内存
+
 |memsize(GB)|result|
 |-----|-------:|
 |3.5|yes|
 |4|no|	
+
  >每页2MB，每个cpu分配5192页即每个cpu分配10G  共8个8G内存条
+
 |memsize(GB)|result|
 |-----|-------:|
 |3.5|yes|
 |4|no|	
+
 ##实验2
    将每页大小修改为1G后，无法设置大页
    default_hugepagesz=1G hugepagesz=1G hugepages=4
