@@ -70,15 +70,7 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
 
     size_t t3 = (size_t)1024*1024*512*6;
     size_t t4 = (size_t)1024*1024*1024*4;
- /* 
-    void *p52 = rte_malloc_socket("BIG", t3 , 64, 0);   
-    if(!p52)
-    {
-        printf("2G -- error:%d\n",__LINE__);
-        return -1;
-    }
-   */ 
-    
+   
     void *p0 = rte_malloc_socket("BIG", t2 , 64, 0);   
     if(!p0)
     {
