@@ -58,7 +58,7 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
  
 `
 
-#if    1   
+  
 
     size_t t2 = (size_t)1024*1024*512*4;
 
@@ -109,13 +109,13 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
         return -1;
     }
     rte_free(p0);
-#if 0
+
     rte_free(p1);
     rte_free(p2);
     rte_free(p3);
    
     rte_free(p4);
-#endif
+
     void *p5 = rte_malloc_socket("BIG", t2 , 64, 0);   
     if(!p5)
     {
@@ -135,6 +135,6 @@ size_t t2 = (size_t)1024*1024*512*6;//5则为2.5G 6则为3G 8则为4G
         printf("4G-0 -- error:%d\n",__LINE__); 
         return -1; 
     }
-#endif
+
 
 `
